@@ -1,0 +1,1175 @@
+{
+ "amendment": "router_plan.json amendment 10, R4 (post-plan, review follow-up 2026-11-17)",
+ "provenance": "scripts/router_review_seeds5.py",
+ "status": "complete",
+ "missing_runs": [],
+ "run_seconds": {
+  "ext_s0": 29.2,
+  "ext_s1": 58.0,
+  "ext_s2": 57.4,
+  "ext_s3": 57.5,
+  "ext_s4": 57.5,
+  "ins_s0": 16.8,
+  "ins_s1": 16.6,
+  "ins_s2": 17.0,
+  "ins_s3": 31.5,
+  "ins_s4": 95.7
+ },
+ "seed_semantics": {
+  "in_source": "split seed s: outer 5-fold test assignment (1000+s), inner-train/validation hold-out (2000+10s+fold), candidate inner OOF folds (3000+10s+fold); s0-s2 from final_main.pkl, s3-s4 new",
+  "external": "training split s: 80/20 train/validation hold-out of the in-source pool (4000+s) and candidate OOF folds (3000+777+s); external images fixed; s0 from final_external.pkl, s1-s4 new"
+ },
+ "intervals": "scores: seed-averaged metric, 95% paired stratified image bootstrap (2,000 replicates; external seeds 31+task index, in-source 17+task index); across_seeds: mean and 95% t-interval over seeds (t with n-1 df), min, max; flag rates in %",
+ "external_hr_minus_nr": {
+  "standard": {
+   "chest_xray": {
+    "value": 0.0156,
+    "ci": [
+     -0.0013,
+     0.0323
+    ]
+   },
+   "pathology": {
+    "value": -0.0012,
+    "ci": [
+     -0.003,
+     0.0003
+    ]
+   },
+   "fundus": {
+    "value": 0.0166,
+    "ci": [
+     -0.001,
+     0.0351
+    ]
+   },
+   "mammography": {
+    "value": 0.025,
+    "ci": [
+     0.0034,
+     0.0468
+    ]
+   },
+   "macro": {
+    "value": 0.014,
+    "ci": [
+     0.0057,
+     0.0225
+    ],
+    "excludes_zero": true,
+    "per_seed": [
+     0.0167,
+     0.0052,
+     0.0062,
+     0.018,
+     0.0237
+    ],
+    "across_seeds": {
+     "mean": 0.014,
+     "t_ci": [
+      0.004,
+      0.0239
+     ],
+     "min": 0.0052,
+     "max": 0.0237,
+     "n": 5
+    },
+    "seeds_positive": 5
+   },
+   "healthrouter": 0.7785,
+   "neighbourhood_router": 0.7645
+  },
+  "grayscale": {
+   "chest_xray": {
+    "value": 0.0156,
+    "ci": [
+     -0.0013,
+     0.0323
+    ]
+   },
+   "pathology": {
+    "value": -0.0023,
+    "ci": [
+     -0.0044,
+     -0.0003
+    ]
+   },
+   "fundus": {
+    "value": 0.0038,
+    "ci": [
+     -0.0187,
+     0.0263
+    ]
+   },
+   "mammography": {
+    "value": 0.025,
+    "ci": [
+     0.0034,
+     0.0468
+    ]
+   },
+   "macro": {
+    "value": 0.0105,
+    "ci": [
+     0.0021,
+     0.0193
+    ],
+    "excludes_zero": true,
+    "per_seed": [
+     -0.0006,
+     -0.0012,
+     0.0223,
+     0.0131,
+     0.0191
+    ],
+    "across_seeds": {
+     "mean": 0.0105,
+     "t_ci": [
+      -0.0031,
+      0.0241
+     ],
+     "min": -0.0012,
+     "max": 0.0223,
+     "n": 5
+    },
+    "seeds_positive": 3
+   },
+   "healthrouter": 0.7383,
+   "neighbourhood_router": 0.7277
+  },
+  "blur": {
+   "chest_xray": {
+    "value": 0.0841,
+    "ci": [
+     0.0459,
+     0.1232
+    ]
+   },
+   "pathology": {
+    "value": -0.001,
+    "ci": [
+     -0.0029,
+     0.0009
+    ]
+   },
+   "fundus": {
+    "value": -0.0224,
+    "ci": [
+     -0.0472,
+     0.0003
+    ]
+   },
+   "mammography": {
+    "value": 0.01,
+    "ci": [
+     -0.0121,
+     0.0327
+    ]
+   },
+   "macro": {
+    "value": 0.0177,
+    "ci": [
+     0.0044,
+     0.0301
+    ],
+    "excludes_zero": true,
+    "per_seed": [
+     0.0185,
+     0.0407,
+     0.0075,
+     0.0237,
+     -0.002
+    ],
+    "across_seeds": {
+     "mean": 0.0177,
+     "t_ci": [
+      -0.0025,
+      0.0379
+     ],
+     "min": -0.002,
+     "max": 0.0407,
+     "n": 5
+    },
+    "seeds_positive": 4
+   },
+   "healthrouter": 0.7032,
+   "neighbourhood_router": 0.6855
+  },
+  "low_resolution": {
+   "chest_xray": {
+    "value": 0.0893,
+    "ci": [
+     0.0396,
+     0.1394
+    ]
+   },
+   "pathology": {
+    "value": -0.0021,
+    "ci": [
+     -0.0042,
+     -0.0001
+    ]
+   },
+   "fundus": {
+    "value": -0.0136,
+    "ci": [
+     -0.042,
+     0.0147
+    ]
+   },
+   "mammography": {
+    "value": -0.0045,
+    "ci": [
+     -0.0251,
+     0.0157
+    ]
+   },
+   "macro": {
+    "value": 0.0173,
+    "ci": [
+     0.0022,
+     0.0321
+    ],
+    "excludes_zero": true,
+    "per_seed": [
+     0.0094,
+     0.0378,
+     0.0198,
+     0.04,
+     -0.0205
+    ],
+    "across_seeds": {
+     "mean": 0.0173,
+     "t_ci": [
+      -0.0133,
+      0.0479
+     ],
+     "min": -0.0205,
+     "max": 0.04,
+     "n": 5
+    },
+    "seeds_positive": 4
+   },
+   "healthrouter": 0.6671,
+   "neighbourhood_router": 0.6498
+  },
+  "jpeg": {
+   "chest_xray": {
+    "value": 0.0566,
+    "ci": [
+     0.0119,
+     0.1
+    ]
+   },
+   "pathology": {
+    "value": -0.0165,
+    "ci": [
+     -0.0216,
+     -0.012
+    ]
+   },
+   "fundus": {
+    "value": 0.0517,
+    "ci": [
+     0.0112,
+     0.0904
+    ]
+   },
+   "mammography": {
+    "value": 0.0149,
+    "ci": [
+     -0.01,
+     0.0404
+    ]
+   },
+   "macro": {
+    "value": 0.0267,
+    "ci": [
+     0.0104,
+     0.0429
+    ],
+    "excludes_zero": true,
+    "per_seed": [
+     0.0404,
+     0.0194,
+     0.0514,
+     0.0315,
+     -0.0094
+    ],
+    "across_seeds": {
+     "mean": 0.0267,
+     "t_ci": [
+      -0.0023,
+      0.0556
+     ],
+     "min": -0.0094,
+     "max": 0.0514,
+     "n": 5
+    },
+    "seeds_positive": 4
+   },
+   "healthrouter": 0.5913,
+   "neighbourhood_router": 0.5646
+  }
+ },
+ "in_distribution": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "harness": {
+   "macro": {
+    "value": 0.8744,
+    "ci": [
+     0.8628,
+     0.8857
+    ],
+    "seed_values": [
+     0.8742,
+     0.8696,
+     0.8881,
+     0.8755,
+     0.8642
+    ],
+    "seed_std": 0.0079
+   },
+   "calls": 1.82,
+   "ms": 42.61
+  },
+  "neighbourhood_router": {
+   "macro": {
+    "value": 0.8749,
+    "ci": [
+     0.8632,
+     0.886
+    ],
+    "seed_values": [
+     0.8764,
+     0.8717,
+     0.8812,
+     0.8753,
+     0.8697
+    ],
+    "seed_std": 0.004
+   },
+   "calls": 2.92,
+   "ms": 65.94
+  },
+  "diff_harness_minus_neighbourhood_router": {
+   "chest_xray": {
+    "value": -0.002,
+    "ci": [
+     -0.0078,
+     0.0031
+    ],
+    "p_le_0": 0.794
+   },
+   "pathology": {
+    "value": -0.0006,
+    "ci": [
+     -0.0022,
+     0.0008
+    ],
+    "p_le_0": 0.783
+   },
+   "fundus": {
+    "value": -0.0023,
+    "ci": [
+     -0.0115,
+     0.0082
+    ],
+    "p_le_0": 0.68
+   },
+   "mammography": {
+    "value": 0.0029,
+    "ci": [
+     -0.0057,
+     0.0116
+    ],
+    "p_le_0": 0.2475
+   },
+   "macro": {
+    "value": -0.0005,
+    "ci": [
+     -0.0041,
+     0.0031
+    ],
+    "p_le_0": 0.6205
+   }
+  },
+  "main_methods": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "methods": {
+    "healthrouter": {
+     "macro": {
+      "value": 0.8783,
+      "ci": [
+       0.8673,
+       0.889
+      ],
+      "seed_values": [
+       0.874,
+       0.8754,
+       0.8902,
+       0.8824,
+       0.8696
+      ],
+      "seed_std": 0.0072
+     },
+     "calls": 2.549,
+     "ms": 59.82,
+     "per_task": {
+      "chest_xray": 0.9723,
+      "pathology": 0.9882,
+      "fundus": 0.8512,
+      "mammography": 0.7015
+     }
+    },
+    "healthrouter_fallback": {
+     "macro": {
+      "value": 0.8782,
+      "ci": [
+       0.8672,
+       0.8889
+      ],
+      "seed_values": [
+       0.8739,
+       0.8752,
+       0.8902,
+       0.8823,
+       0.8696
+      ],
+      "seed_std": 0.0072
+     },
+     "calls": 2.689,
+     "ms": 62.14,
+     "per_task": {
+      "chest_xray": 0.9723,
+      "pathology": 0.9879,
+      "fundus": 0.8512,
+      "mammography": 0.7015
+     }
+    },
+    "healthrouter_harness": {
+     "macro": {
+      "value": 0.8744,
+      "ci": [
+       0.8628,
+       0.8857
+      ],
+      "seed_values": [
+       0.8742,
+       0.8696,
+       0.8881,
+       0.8755,
+       0.8642
+      ],
+      "seed_std": 0.0079
+     },
+     "calls": 1.82,
+     "ms": 42.61,
+     "per_task": {
+      "chest_xray": 0.9617,
+      "pathology": 0.9864,
+      "fundus": 0.8494,
+      "mammography": 0.6999
+     }
+    },
+    "knn_router": {
+     "macro": {
+      "value": 0.8749,
+      "ci": [
+       0.8632,
+       0.886
+      ],
+      "seed_values": [
+       0.8764,
+       0.8717,
+       0.8812,
+       0.8753,
+       0.8697
+      ],
+      "seed_std": 0.004
+     },
+     "calls": 2.92,
+     "ms": 65.94,
+     "per_task": {
+      "chest_xray": 0.9637,
+      "pathology": 0.987,
+      "fundus": 0.8517,
+      "mammography": 0.697
+     }
+    },
+    "uniform_ensemble": {
+     "macro": {
+      "value": 0.8668,
+      "ci": [
+       0.8545,
+       0.8794
+      ],
+      "seed_values": [
+       0.8605,
+       0.8678,
+       0.8736,
+       0.87,
+       0.8619
+      ],
+      "seed_std": 0.0049
+     },
+     "calls": 10.0,
+     "ms": 190.09,
+     "per_task": {
+      "chest_xray": 0.9513,
+      "pathology": 0.9778,
+      "fundus": 0.8378,
+      "mammography": 0.7002
+     }
+    }
+   },
+   "healthrouter_minus": {
+    "knn_router": {
+     "chest_xray": {
+      "value": 0.0086,
+      "ci": [
+       0.0039,
+       0.0133
+      ],
+      "p_le_0": 0.0
+     },
+     "pathology": {
+      "value": 0.0012,
+      "ci": [
+       0.0,
+       0.0025
+      ],
+      "p_le_0": 0.0235
+     },
+     "fundus": {
+      "value": -0.0005,
+      "ci": [
+       -0.0103,
+       0.0101
+      ],
+      "p_le_0": 0.536
+     },
+     "mammography": {
+      "value": 0.0045,
+      "ci": [
+       -0.0071,
+       0.0155
+      ],
+      "p_le_0": 0.223
+     },
+     "macro": {
+      "value": 0.0034,
+      "ci": [
+       -0.0004,
+       0.0076
+      ],
+      "p_le_0": 0.041
+     }
+    },
+    "uniform_ensemble": {
+     "chest_xray": {
+      "value": 0.021,
+      "ci": [
+       0.0117,
+       0.0307
+      ],
+      "p_le_0": 0.0
+     },
+     "pathology": {
+      "value": 0.0104,
+      "ci": [
+       0.0072,
+       0.014
+      ],
+      "p_le_0": 0.0
+     },
+     "fundus": {
+      "value": 0.0134,
+      "ci": [
+       -0.0004,
+       0.0283
+      ],
+      "p_le_0": 0.028
+     },
+     "mammography": {
+      "value": 0.0013,
+      "ci": [
+       -0.0138,
+       0.0161
+      ],
+      "p_le_0": 0.422
+     },
+     "macro": {
+      "value": 0.0115,
+      "ci": [
+       0.0059,
+       0.0173
+      ],
+      "p_le_0": 0.0
+     }
+    },
+    "healthrouter_fallback": {
+     "chest_xray": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "pathology": {
+      "value": 0.0003,
+      "ci": [
+       -0.0005,
+       0.001
+      ],
+      "p_le_0": 0.1535
+     },
+     "fundus": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "mammography": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "macro": {
+      "value": 0.0001,
+      "ci": [
+       -0.0001,
+       0.0002
+      ],
+      "p_le_0": 0.1535
+     }
+    }
+   },
+   "harness_minus": {
+    "uniform_ensemble": {
+     "chest_xray": {
+      "value": 0.0104,
+      "ci": [
+       0.0013,
+       0.0191
+      ],
+      "p_le_0": 0.012
+     },
+     "pathology": {
+      "value": 0.0086,
+      "ci": [
+       0.0054,
+       0.0121
+      ],
+      "p_le_0": 0.0
+     },
+     "fundus": {
+      "value": 0.0116,
+      "ci": [
+       -0.0024,
+       0.0268
+      ],
+      "p_le_0": 0.0515
+     },
+     "mammography": {
+      "value": -0.0003,
+      "ci": [
+       -0.0125,
+       0.0116
+      ],
+      "p_le_0": 0.515
+     },
+     "macro": {
+      "value": 0.0076,
+      "ci": [
+       0.0022,
+       0.0128
+      ],
+      "p_le_0": 0.0025
+     }
+    },
+    "knn_router": {
+     "chest_xray": {
+      "value": -0.002,
+      "ci": [
+       -0.0078,
+       0.0031
+      ],
+      "p_le_0": 0.794
+     },
+     "pathology": {
+      "value": -0.0006,
+      "ci": [
+       -0.0022,
+       0.0008
+      ],
+      "p_le_0": 0.783
+     },
+     "fundus": {
+      "value": -0.0023,
+      "ci": [
+       -0.0115,
+       0.0082
+      ],
+      "p_le_0": 0.68
+     },
+     "mammography": {
+      "value": 0.0029,
+      "ci": [
+       -0.0057,
+       0.0116
+      ],
+      "p_le_0": 0.2475
+     },
+     "macro": {
+      "value": -0.0005,
+      "ci": [
+       -0.0041,
+       0.0031
+      ],
+      "p_le_0": 0.6205
+     }
+    }
+   }
+  }
+ },
+ "in_distribution_3seed_check": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "harness": {
+   "macro": {
+    "value": 0.8773,
+    "ci": [
+     0.8657,
+     0.8888
+    ],
+    "seed_values": [
+     0.8742,
+     0.8696,
+     0.8881
+    ],
+    "seed_std": 0.0079
+   },
+   "calls": 1.813,
+   "ms": 42.73
+  },
+  "neighbourhood_router": {
+   "macro": {
+    "value": 0.8764,
+    "ci": [
+     0.8639,
+     0.8877
+    ],
+    "seed_values": [
+     0.8764,
+     0.8717,
+     0.8812
+    ],
+    "seed_std": 0.0039
+   },
+   "calls": 2.866,
+   "ms": 65.15
+  },
+  "diff_harness_minus_neighbourhood_router": {
+   "chest_xray": {
+    "value": -0.0023,
+    "ci": [
+     -0.0079,
+     0.0029
+    ],
+    "p_le_0": 0.818
+   },
+   "pathology": {
+    "value": -0.0009,
+    "ci": [
+     -0.0027,
+     0.0008
+    ],
+    "p_le_0": 0.8335
+   },
+   "fundus": {
+    "value": 0.0017,
+    "ci": [
+     -0.0091,
+     0.0125
+    ],
+    "p_le_0": 0.3555
+   },
+   "mammography": {
+    "value": 0.0049,
+    "ci": [
+     -0.0054,
+     0.0149
+    ],
+    "p_le_0": 0.1845
+   },
+   "macro": {
+    "value": 0.0009,
+    "ci": [
+     -0.0033,
+     0.0048
+    ],
+    "p_le_0": 0.3165
+   }
+  },
+  "main_methods": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "methods": {
+    "healthrouter": {
+     "macro": {
+      "value": 0.8798,
+      "ci": [
+       0.8687,
+       0.8907
+      ],
+      "seed_values": [
+       0.874,
+       0.8754,
+       0.8902
+      ],
+      "seed_std": 0.0074
+     },
+     "calls": 2.552,
+     "ms": 59.93,
+     "per_task": {
+      "chest_xray": 0.9719,
+      "pathology": 0.988,
+      "fundus": 0.8569,
+      "mammography": 0.7026
+     }
+    },
+    "healthrouter_fallback": {
+     "macro": {
+      "value": 0.8797,
+      "ci": [
+       0.8685,
+       0.8906
+      ],
+      "seed_values": [
+       0.8739,
+       0.8752,
+       0.8902
+      ],
+      "seed_std": 0.0074
+     },
+     "calls": 2.689,
+     "ms": 62.24,
+     "per_task": {
+      "chest_xray": 0.9719,
+      "pathology": 0.9876,
+      "fundus": 0.8569,
+      "mammography": 0.7026
+     }
+    },
+    "healthrouter_harness": {
+     "macro": {
+      "value": 0.8773,
+      "ci": [
+       0.8657,
+       0.8888
+      ],
+      "seed_values": [
+       0.8742,
+       0.8696,
+       0.8881
+      ],
+      "seed_std": 0.0079
+     },
+     "calls": 1.813,
+     "ms": 42.73,
+     "per_task": {
+      "chest_xray": 0.962,
+      "pathology": 0.9862,
+      "fundus": 0.8534,
+      "mammography": 0.7075
+     }
+    },
+    "knn_router": {
+     "macro": {
+      "value": 0.8764,
+      "ci": [
+       0.8639,
+       0.8877
+      ],
+      "seed_values": [
+       0.8764,
+       0.8717,
+       0.8812
+      ],
+      "seed_std": 0.0039
+     },
+     "calls": 2.866,
+     "ms": 65.15,
+     "per_task": {
+      "chest_xray": 0.9643,
+      "pathology": 0.9871,
+      "fundus": 0.8517,
+      "mammography": 0.7026
+     }
+    },
+    "uniform_ensemble": {
+     "macro": {
+      "value": 0.8673,
+      "ci": [
+       0.8545,
+       0.88
+      ],
+      "seed_values": [
+       0.8605,
+       0.8678,
+       0.8736
+      ],
+      "seed_std": 0.0054
+     },
+     "calls": 10.0,
+     "ms": 190.09,
+     "per_task": {
+      "chest_xray": 0.9513,
+      "pathology": 0.9775,
+      "fundus": 0.8339,
+      "mammography": 0.7065
+     }
+    }
+   },
+   "healthrouter_minus": {
+    "knn_router": {
+     "chest_xray": {
+      "value": 0.0076,
+      "ci": [
+       0.0028,
+       0.0121
+      ],
+      "p_le_0": 0.0005
+     },
+     "pathology": {
+      "value": 0.0009,
+      "ci": [
+       -0.0005,
+       0.0025
+      ],
+      "p_le_0": 0.091
+     },
+     "fundus": {
+      "value": 0.0052,
+      "ci": [
+       -0.0071,
+       0.0192
+      ],
+      "p_le_0": 0.223
+     },
+     "mammography": {
+      "value": 0.0,
+      "ci": [
+       -0.0138,
+       0.0142
+      ],
+      "p_le_0": 0.4975
+     },
+     "macro": {
+      "value": 0.0034,
+      "ci": [
+       -0.0014,
+       0.0087
+      ],
+      "p_le_0": 0.0805
+     }
+    },
+    "uniform_ensemble": {
+     "chest_xray": {
+      "value": 0.0206,
+      "ci": [
+       0.0114,
+       0.0308
+      ],
+      "p_le_0": 0.0
+     },
+     "pathology": {
+      "value": 0.0105,
+      "ci": [
+       0.0074,
+       0.0141
+      ],
+      "p_le_0": 0.0
+     },
+     "fundus": {
+      "value": 0.023,
+      "ci": [
+       0.0054,
+       0.042
+      ],
+      "p_le_0": 0.0065
+     },
+     "mammography": {
+      "value": -0.0039,
+      "ci": [
+       -0.0213,
+       0.0134
+      ],
+      "p_le_0": 0.649
+     },
+     "macro": {
+      "value": 0.0125,
+      "ci": [
+       0.0059,
+       0.0195
+      ],
+      "p_le_0": 0.0
+     }
+    },
+    "healthrouter_fallback": {
+     "chest_xray": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "pathology": {
+      "value": 0.0004,
+      "ci": [
+       -0.0004,
+       0.001
+      ],
+      "p_le_0": 0.1245
+     },
+     "fundus": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "mammography": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p_le_0": 1.0
+     },
+     "macro": {
+      "value": 0.0001,
+      "ci": [
+       -0.0001,
+       0.0003
+      ],
+      "p_le_0": 0.1245
+     }
+    }
+   },
+   "harness_minus": {
+    "uniform_ensemble": {
+     "chest_xray": {
+      "value": 0.0107,
+      "ci": [
+       0.0018,
+       0.0198
+      ],
+      "p_le_0": 0.006
+     },
+     "pathology": {
+      "value": 0.0087,
+      "ci": [
+       0.0055,
+       0.0122
+      ],
+      "p_le_0": 0.0
+     },
+     "fundus": {
+      "value": 0.0195,
+      "ci": [
+       0.0034,
+       0.0376
+      ],
+      "p_le_0": 0.01
+     },
+     "mammography": {
+      "value": 0.001,
+      "ci": [
+       -0.0128,
+       0.0145
+      ],
+      "p_le_0": 0.43
+     },
+     "macro": {
+      "value": 0.01,
+      "ci": [
+       0.0043,
+       0.016
+      ],
+      "p_le_0": 0.001
+     }
+    },
+    "knn_router": {
+     "chest_xray": {
+      "value": -0.0023,
+      "ci": [
+       -0.0079,
+       0.0029
+      ],
+      "p_le_0": 0.818
+     },
+     "pathology": {
+      "value": -0.0009,
+      "ci": [
+       -0.0027,
+       0.0008
+      ],
+      "p_le_0": 0.8335
+     },
+     "fundus": {
+      "value": 0.0017,
+      "ci": [
+       -0.0091,
+       0.0125
+      ],
+      "p_le_0": 0.3555
+     },
+     "mammography": {
+      "value": 0.0049,
+      "ci": [
+       -0.0054,
+       0.0149
+      ],
+      "p_le_0": 0.1845
+     },
+     "macro": {
+      "value": 0.0009,
+      "ci": [
+       -0.0033,
+       0.0048
+      ],
+      "p_le_0": 0.3165
+     }
+    }
+   }
+  }
+ }
+}
